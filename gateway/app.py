@@ -16,7 +16,7 @@ from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from .adapters import ChatEvent, ChatRequest, VendorAdapter, VendorError
@@ -24,6 +24,7 @@ from .adapters.adp import ADPAdapter
 from .audit import AuditLog
 from .config import AgentConfig, ConfigError, Settings, Tenant, load_settings
 from .sse import format_sse
+from .ui import CONSOLE_HTML
 
 
 class ChatIn(BaseModel):
@@ -70,7 +71,12 @@ def create_app(
         if client is None:
             await state["client"].aclose()
 
-    app = FastAPI(title="FDE 中间壳网关", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(
+        title="FDE 中间壳网关",
+        version="0.1.0",
+        root_path=os.environ.get("FDE_ROOT_PATH", ""),
+        lifespan=lifespan,
+    )
 
     def current_tenant(authorization: str = Header(default="")) -> Tenant:
         scheme, _, token = authorization.partition(" ")
@@ -80,6 +86,10 @@ def create_app(
         if tenant is None:
             raise HTTPException(401, "API Key 无效")
         return tenant
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    async def console():
+        return CONSOLE_HTML
 
     @app.get("/healthz")
     async def healthz():

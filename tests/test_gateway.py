@@ -150,3 +150,16 @@ def test_example_config_parses():
     with open("config/tenants.example.yaml", encoding="utf-8") as f:
         s = parse_settings(yaml.safe_load(f))
     assert s.authenticate("demo-key-change-me").id == "demo"
+
+
+def test_console_and_healthz(make_client):
+    client, _ = make_client(FakeADP())
+    with client:
+        h = client.get("/healthz")
+        assert h.status_code == 200 and h.json() == {"ok": True}
+        ui = client.get("/")
+        assert ui.status_code == 200
+        assert "text/html" in ui.headers["content-type"]
+        assert "FDE 中间壳网关" in ui.text
+        assert "/projects-shell.js" in ui.text
+
