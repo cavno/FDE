@@ -1,4 +1,29 @@
-# FDE 中间壳网关
+# FDE 智能体服务门户
+
+面向企业与政府客户、使用我方品牌的智能体服务门户。客户登录后看到的产品、解决方案、最佳实践与厂商（先以腾讯云 ADP 为蓝本）基本一致；
+每个客户能看到、能申请、能直接使用哪些服务，由我方超级管理员在后台提前配置。
+
+- 产品形态与页面结构：<https://claude.ai/artifact/ArsdbGvPZ2A2CkWfTz85ab>
+- 打开 `/` 即为门户（演示账号：`mfg / demo123` 企业客户，`gov / demo123` 政府客户，`admin / admin123` 超级管理员）
+- 旧的网关调试台移到了 `/console`
+
+### 门户要点
+
+| 位置 | 说明 |
+| --- | --- |
+| `gateway/portal/seed.py` | 初始目录：8 个服务、6 个解决方案、6 篇行业实践，2 个演示客户，配置模板 |
+| `gateway/portal/api.py` | 客户接口（`/api/catalog`、`/api/applications`、`/api/chat`）与超管接口（`/api/admin/*`） |
+| `gateway/portal/ui.py` | 单页前端，客户视角与超管视角 |
+| `gateway/portal/store.py` | 演示存储（JSON 文件，`FDE_PORTAL_DATA`，默认 `data/portal.json`） |
+
+每个客户的每个服务有三种状态：隐藏（默认）、申请开通（我方在厂商侧开通）、直接使用（门户内使用，后台调用 ADP）。
+客户接口不返回厂商名称、厂商产品、密钥和成本。服务在后台绑定应用密钥环境变量后，“直接使用”会调用真实 ADP；未绑定时返回演示回答。
+
+环境变量：`FDE_BRAND`（品牌名）、`FDE_PORTAL_DATA`、`FDE_PORTAL_ADMIN_PASSWORD`（首次初始化时的超管密码）、`FDE_ADP_BASE_URL`。
+
+---
+
+## 底层：中间壳网关
 
 把腾讯云智能体开发平台（ADP）等大厂的智能体能力，统一接入给我们的企业客户。
 客户只对接这一个网关和自己的 API Key，看不到 ADP 的 AppKey 和控制台；

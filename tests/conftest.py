@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from gateway.app import create_app
 from gateway.audit import AuditLog
 from gateway.config import parse_settings
+from gateway.portal.store import Store
 from gateway.keys import hash_key
 
 API_KEY = "test-key"
@@ -82,7 +83,7 @@ def make_client(settings, monkeypatch, tmp_path):
     def _make(fake: FakeADP):
         http = httpx.AsyncClient(transport=httpx.MockTransport(fake.handler))
         audit = AuditLog(tmp_path / "audit.jsonl")
-        app = create_app(settings=settings, client=http, audit=audit)
+        app = create_app(settings=settings, client=http, audit=audit, store=Store(None))
         return TestClient(app), tmp_path / "audit.jsonl"
 
     return _make

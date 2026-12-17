@@ -637,9 +637,8 @@ FDE 中间壳网关
 
   <script>
     (function () {
-      const basePath = window.location.pathname.endsWith('/')
-        ? window.location.pathname
-        : window.location.pathname + '/';
+      // 控制台挂在 ./console，接口在它的上一级目录。
+      const basePath = window.location.pathname.replace(/console\/?$/, '').replace(/([^/])$/, '$1/');
       const apiBase = window.location.origin + basePath.replace(/\/$/, '');
 
       const $ = (id) => document.getElementById(id);
