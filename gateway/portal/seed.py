@@ -1,0 +1,266 @@
+"""门户初始数据：服务目录整理自腾讯云 ADP 产品页（2026-12-17），对客户使用我方话术。
+
+最佳实践为厂商公开的行业案例，已去掉客户名称，标为“行业实践”。
+"""
+
+from __future__ import annotations
+
+SERVICES = [
+    {
+        "id": "qa-assistant",
+        "name": "智能问答助手",
+        "category": "智能体",
+        "summary": "基于机构知识库回答员工或群众的问题，回答附带引用来源。",
+        "features": ["上传制度、流程、产品资料即可问答", "回答附引用出处，可追溯", "支持多轮对话与追问"],
+        "scenarios": ["内部制度问答", "政务办事咨询", "产品资料查询"],
+        "direct_use_capable": True,
+        "vendor": "腾讯云",
+        "vendor_product": "ADP 标准模式 + 知识库",
+        "app_key_env": "",
+        "cost_note": "企业标准版 4,880 元/月（20 席、100 应用）",
+    },
+    {
+        "id": "workflow-automation",
+        "name": "业务流程自动化",
+        "category": "智能体",
+        "summary": "把工单、审批、数据处理等多步骤工作做成可复用的智能流程。",
+        "features": ["可视化编排多步骤流程", "可调用机构内部系统接口", "流程与智能体相互调用"],
+        "scenarios": ["工单分派", "审批辅助", "数据整理与报表"],
+        "direct_use_capable": False,
+        "vendor": "腾讯云",
+        "vendor_product": "ADP 工作流模式",
+        "app_key_env": "",
+        "cost_note": "按实施人天报价",
+    },
+    {
+        "id": "multi-agent",
+        "name": "多智能体协作",
+        "category": "智能体",
+        "summary": "多个角色分工协作，处理跨部门、多步骤的复杂任务。",
+        "features": ["按角色拆分任务", "并行处理与结果汇总", "全过程可追踪"],
+        "scenarios": ["综合研判", "复杂方案起草"],
+        "direct_use_capable": False,
+        "vendor": "腾讯云",
+        "vendor_product": "ADP Multi-Agent 模式",
+        "app_key_env": "",
+        "cost_note": "按实施人天报价",
+    },
+    {
+        "id": "autonomous-agent",
+        "name": "自主任务智能体",
+        "category": "智能体",
+        "summary": "在独立的云端工作区里自主执行长时间任务，可断点续跑。",
+        "features": ["独立安全工作区", "长任务断点续跑", "全链路执行记录"],
+        "scenarios": ["资料调研与汇总", "批量文档处理"],
+        "direct_use_capable": False,
+        "vendor": "腾讯云",
+        "vendor_product": "ADP Claw 模式",
+        "app_key_env": "",
+        "cost_note": "按用量报价",
+    },
+    {
+        "id": "knowledge-base",
+        "name": "机构知识库",
+        "category": "数据与知识",
+        "summary": "统一管理机构文档，自动解析并支持智能检索。",
+        "features": ["支持 PDF、Word、PPT、表格", "扫描件文字识别", "按部门设置可见范围"],
+        "scenarios": ["制度库", "产品资料库", "政策文件库"],
+        "direct_use_capable": False,
+        "vendor": "腾讯云",
+        "vendor_product": "ADP 知识库",
+        "app_key_env": "",
+        "cost_note": "含在企业标准版内",
+    },
+    {
+        "id": "channels",
+        "name": "多渠道发布",
+        "category": "渠道",
+        "summary": "把智能体发布到企业微信、钉钉、飞书、微信公众号和小程序。",
+        "features": ["企业微信工作台入口", "公众号与小程序接入", "统一管理各渠道"],
+        "scenarios": ["员工随手问", "群众在线咨询"],
+        "direct_use_capable": False,
+        "vendor": "腾讯云",
+        "vendor_product": "ADP 渠道发布",
+        "app_key_env": "",
+        "cost_note": "配置服务按次报价",
+    },
+    {
+        "id": "integration-api",
+        "name": "系统集成接口",
+        "category": "集成",
+        "summary": "通过标准接口把智能体接入机构自有的业务系统。",
+        "features": ["统一对话接口", "按机构发放访问密钥", "调用审计与用量统计"],
+        "scenarios": ["接入 OA", "接入客服系统", "接入业务网站"],
+        "direct_use_capable": False,
+        "vendor": "腾讯云",
+        "vendor_product": "ADP OpenAPI + 我方网关",
+        "app_key_env": "",
+        "cost_note": "按调用量分档",
+    },
+    {
+        "id": "security-audit",
+        "name": "安全与审计",
+        "category": "治理",
+        "summary": "权限分级、数据加密和全链路审计，满足合规要求。",
+        "features": ["三级权限管理", "输入输出全程加密", "操作与调用日志可追溯"],
+        "scenarios": ["合规检查", "内部审计"],
+        "direct_use_capable": False,
+        "vendor": "腾讯云",
+        "vendor_product": "ADP 安全治理 + 我方审计日志",
+        "app_key_env": "",
+        "cost_note": "随服务开通",
+    },
+]
+
+SOLUTIONS = [
+    {
+        "id": "gov-services",
+        "name": "民生政务服务",
+        "audience": "地方政府、公共服务机构",
+        "summary": "用自然语言办理公积金、社保等高频事项咨询，7×24 小时在线。",
+        "services": ["qa-assistant", "knowledge-base", "channels"],
+    },
+    {
+        "id": "customer-service",
+        "name": "售前售后客服",
+        "audience": "有对外客服的企业",
+        "summary": "面向售后与营销的垂直客服，可通过公众号、小程序触达客户。",
+        "services": ["qa-assistant", "channels"],
+    },
+    {
+        "id": "internal-admin",
+        "name": "内部行政助手",
+        "audience": "所有中型企业",
+        "summary": "覆盖入职、考勤、报销、办公资源等员工高频问题，可对接 OA。",
+        "services": ["qa-assistant", "workflow-automation", "integration-api"],
+    },
+    {
+        "id": "sales-marketing",
+        "name": "销售与营销助手",
+        "audience": "销售型企业、金融保险",
+        "summary": "实时解答产品问题，按合规话术给出回复建议。",
+        "services": ["qa-assistant", "knowledge-base"],
+    },
+    {
+        "id": "smart-ordering",
+        "name": "智能下单与导购",
+        "audience": "零售、连锁",
+        "summary": "对话中推荐商品、查询库存并完成下单。",
+        "services": ["workflow-automation", "integration-api"],
+    },
+    {
+        "id": "ticket-review",
+        "name": "工单与资质审核",
+        "audience": "电商、服务型企业",
+        "summary": "多渠道反馈自动分类打标，供应商资质自动核验后人工复核。",
+        "services": ["workflow-automation", "multi-agent"],
+    },
+]
+
+PRACTICES = [
+    {
+        "id": "medical-device",
+        "industry": "医疗器械",
+        "title": "面向全球的技术服务问答",
+        "summary": "为覆盖 190 多个国家的技术服务团队搭建问答应用。",
+        "results": "关键问题准确率 95%，日均 1,700 多次问答",
+        "solution": "sales-marketing",
+    },
+    {
+        "id": "trust",
+        "industry": "信托",
+        "title": "债券业务助手",
+        "summary": "覆盖接单、客户咨询和报价环节。",
+        "results": "准确率 95%，80% 的咨询由机器人回答",
+        "solution": "sales-marketing",
+    },
+    {
+        "id": "property",
+        "industry": "物业服务",
+        "title": "员工“一问”服务",
+        "summary": "员工统一提问入口，接入 30 多个内部系统。",
+        "results": "有效回答率 80% 以上，试点区域工单量下降 25% 以上",
+        "solution": "internal-admin",
+    },
+    {
+        "id": "insurance",
+        "industry": "保险",
+        "title": "与代理人共建智能体平台",
+        "summary": "与多家保险代理人共同搭建面向代理人的智能体平台。",
+        "results": "未公开量化结果",
+        "solution": "sales-marketing",
+    },
+    {
+        "id": "securities",
+        "industry": "证券",
+        "title": "法务文档审核与智能投顾",
+        "summary": "用检索增强技术做内部法务文档审核和投顾辅助。",
+        "results": "未公开量化结果",
+        "solution": "ticket-review",
+    },
+    {
+        "id": "logistics",
+        "industry": "物流",
+        "title": "一线业务工具集",
+        "summary": "搭建小件助手、货物检查等 7 个一线工具。",
+        "results": "未公开量化结果",
+        "solution": "smart-ordering",
+    },
+]
+
+CUSTOMERS = [
+    {
+        "id": "mfg",
+        "name": "华东某制造集团",
+        "type": "企业",
+        "contact": "信息中心 王经理",
+        "services": {
+            "qa-assistant": "direct",
+            "workflow-automation": "apply",
+            "knowledge-base": "apply",
+            "channels": "apply",
+            "integration-api": "apply",
+        },
+        "solutions": ["internal-admin", "customer-service"],
+        "practices": ["property", "medical-device"],
+    },
+    {
+        "id": "gov",
+        "name": "某市政务服务中心",
+        "type": "政府",
+        "contact": "数据管理科 李科长",
+        "services": {
+            "qa-assistant": "apply",
+            "knowledge-base": "apply",
+            "channels": "apply",
+            "security-audit": "apply",
+        },
+        "solutions": ["gov-services"],
+        "practices": [],
+    },
+]
+
+# 演示账号。正式环境请通过环境变量 FDE_PORTAL_ADMIN_PASSWORD 修改超管密码。
+USERS = [
+    {"username": "admin", "password": "admin123", "role": "admin", "customer_id": None, "display": "我方超级管理员"},
+    {"username": "mfg", "password": "demo123", "role": "customer", "customer_id": "mfg", "display": "王经理"},
+    {"username": "gov", "password": "demo123", "role": "customer", "customer_id": "gov", "display": "李科长"},
+]
+
+TEMPLATES = {
+    "政务标准包": {
+        "services": {"qa-assistant": "apply", "knowledge-base": "apply", "channels": "apply", "security-audit": "apply"},
+        "solutions": ["gov-services"],
+        "practices": [],
+    },
+    "企业客服包": {
+        "services": {"qa-assistant": "apply", "channels": "apply", "integration-api": "apply"},
+        "solutions": ["customer-service", "sales-marketing"],
+        "practices": ["medical-device", "trust"],
+    },
+    "内部办公包": {
+        "services": {"qa-assistant": "apply", "workflow-automation": "apply", "knowledge-base": "apply"},
+        "solutions": ["internal-admin"],
+        "practices": ["property"],
+    },
+}

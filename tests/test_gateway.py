@@ -157,9 +157,11 @@ def test_console_and_healthz(make_client):
     with client:
         h = client.get("/healthz")
         assert h.status_code == 200 and h.json() == {"ok": True}
-        ui = client.get("/")
+        ui = client.get("/console")
         assert ui.status_code == 200
         assert "text/html" in ui.headers["content-type"]
         assert "FDE 中间壳网关" in ui.text
+        portal = client.get("/")
+        assert portal.status_code == 200 and "演示账号" in portal.text
         assert "/projects-shell.js" in ui.text
 

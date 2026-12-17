@@ -6,7 +6,6 @@ ADP 的 AppKey、地址等都保存在网关的服务端配置里。
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import time
@@ -24,6 +23,10 @@ from .adapters.adp import ADPAdapter
 from .audit import AuditLog
 from .config import AgentConfig, ConfigError, Settings, Tenant, load_settings
 from .sse import format_sse
+from .app_helpers import conversation_key, visitor_key  # noqa: F401  (re-exported)
+from .portal.api import build_router
+from .portal.store import Store
+from .portal.ui import PORTAL_HTML
 from .ui import CONSOLE_HTML
 
 
@@ -35,14 +38,6 @@ class ChatIn(BaseModel):
     stream: bool = True
 
 
-def conversation_key(tenant_id: str, agent: str, client_conversation_id: str) -> str:
-    """把客户的会话 ID 映射成 ADP 要求的 32–64 位 ID，并按租户隔离。"""
-    raw = f"{tenant_id}\x00{agent}\x00{client_conversation_id}".encode()
-    return hashlib.sha256(raw).hexdigest()[:48]
-
-
-def visitor_key(tenant_id: str, user_id: str) -> str:
-    return hashlib.sha256(f"{tenant_id}\x00{user_id}".encode()).hexdigest()[:40]
 
 
 def build_adapter(vendor: str, settings: Settings, client: httpx.AsyncClient) -> VendorAdapter:
@@ -56,12 +51,21 @@ def create_app(
     settings: Settings | None = None,
     client: httpx.AsyncClient | None = None,
     audit: AuditLog | None = None,
+    store: Store | None = None,
 ) -> FastAPI:
     state: dict = {}
+    portal_store = store or Store(os.environ.get("FDE_PORTAL_DATA", "data/portal.json"))
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        state["settings"] = settings or load_settings()
+        if settings is not None:
+            state["settings"] = settings
+        else:
+            try:
+                state["settings"] = load_settings()
+            except ConfigError:
+                # 没有租户配置时，门户仍可运行；/v1/* 接口没有可用租户。
+                state["settings"] = Settings(tenants=[], vendors={})
         state["client"] = client or httpx.AsyncClient()
         state["audit"] = audit or AuditLog(
             os.environ.get("FDE_AUDIT_LOG"),
@@ -72,7 +76,7 @@ def create_app(
             await state["client"].aclose()
 
     app = FastAPI(
-        title="FDE 中间壳网关",
+        title="FDE 智能体服务门户",
         version="0.1.0",
         root_path=os.environ.get("FDE_ROOT_PATH", ""),
         lifespan=lifespan,
@@ -87,7 +91,17 @@ def create_app(
             raise HTTPException(401, "API Key 无效")
         return tenant
 
+    def adp_base() -> str:
+        vc = state["settings"].vendors.get("adp")
+        return vc.base_url if vc else os.environ.get("FDE_ADP_BASE_URL", "https://wss.lke.cloud.tencent.com")
+
+    app.include_router(build_router(portal_store, lambda: state["client"], adp_base))
+
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    async def portal():
+        return PORTAL_HTML
+
+    @app.get("/console", response_class=HTMLResponse, include_in_schema=False)
     async def console():
         return CONSOLE_HTML
 
