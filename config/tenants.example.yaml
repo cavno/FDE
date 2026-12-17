@@ -1,0 +1,21 @@
+# 中间壳租户配置示例。复制为 config/tenants.yaml 使用。
+# 密钥一律通过环境变量引用（*_env），不要写明文。
+
+vendors:
+  adp:
+    # 国内站对话接口域名。以 ADP 控制台「调用信息」中显示的地址为准；
+    # 国际站为 https://wss.lke.tencentcloud.com
+    base_url: https://wss.lke.cloud.tencent.com
+    timeout_seconds: 120
+
+tenants:
+  - id: demo
+    name: 示例客户（中型制造企业）
+    # 客户调用中间壳时使用的 API Key 的 SHA-256。
+    # 生成：python -m gateway.keys new
+    api_key_sha256: 090d1548c9d65f413a1a2c828a0bee3a7ae02d2137caf51e6029e6c3cb1f1fa4  # 示例 Key: demo-key-change-me
+    agents:
+      kb-qa:
+        vendor: adp
+        description: 企业知识库问答
+        app_key_env: DEMO_KB_QA_APPKEY

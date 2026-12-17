@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fde-gateway"
+version = "0.1.0"
+description = "中间壳网关：把腾讯云 ADP 等大厂智能体平台统一接入给企业客户"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["gateway", "gateway.adapters"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
